@@ -12,3 +12,5 @@ export type ZoneRecord = {
 }
 
 export type MeasuredZone = { zone: ZoneRecord; rect: DOMRect; visible: boolean }
+
+export type CursorConfig = string | { default?: string; overZone?: string } | false

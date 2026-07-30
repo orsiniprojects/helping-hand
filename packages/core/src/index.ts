@@ -28,6 +28,7 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
   const parsedShortcut = config.shortcut ? parseShortcut(config.shortcut) : null
 
   let hoveredEl: Element | null = null
+  let lastFocused: HTMLElement | null = null
   function stampHover(zone: ZoneRecord | null) {
     if (hoveredEl && hoveredEl !== zone?.element) hoveredEl.removeAttribute('data-hh-hover')
     hoveredEl = zone?.element ?? null
@@ -82,6 +83,7 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
     const was = prev
     prev = s
     if (s.active && !was.active) {
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
       document.documentElement.setAttribute('data-hh-active', '')
       overlay.mount()
       interceptor.install()
@@ -96,6 +98,11 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
       cursor.remove()
       stampHover(null)
       document.documentElement.removeAttribute('data-hh-active')
+      const active = document.activeElement
+      if ((active === document.body || active === document.documentElement || active === null) && lastFocused?.isConnected) {
+        lastFocused.focus()
+      }
+      lastFocused = null
       announcer.announce(labels.announceExit)
       config.onActiveChange?.(false)
     }
@@ -130,7 +137,7 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
     toggle,
     openZone(id: string) {
       const zone = registry.get(id)
-      if (!zone) return
+      if (!zone || zone.disabled) return
       if (!store.getState().active) store.activate()
       store.openZone(id)
       zone.element.scrollIntoView({ block: 'nearest' })

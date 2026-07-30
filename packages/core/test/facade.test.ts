@@ -68,6 +68,22 @@ describe('createHelpingHand facade', () => {
     expect(scroll).toHaveBeenCalledWith({ block: 'nearest' })
   })
 
+  it('openZone is a no-op for disabled zones', () => {
+    hh.registerZone(document.body.appendChild(document.createElement('div')), { id: 'dz', disabled: true })
+    hh.openZone('dz')
+    expect(hh.getState()).toEqual({ active: false })
+  })
+
+  it('exit restores focus to the element focused at activation', () => {
+    const trigger = document.body.appendChild(document.createElement('button'))
+    trigger.focus()
+    hh.activate()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }))
+    expect(document.activeElement?.hasAttribute('data-hh-highlight')).toBe(true)
+    hh.deactivate()
+    expect(document.activeElement).toBe(trigger)
+  })
+
   it('shortcut toggles from off; open zone unregistering auto-closes', () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Slash', shiftKey: true, cancelable: true }))
     expect(hh.getState()).toMatchObject({ active: true })

@@ -112,4 +112,19 @@ describe('overlay', () => {
     expect(document.activeElement?.getAttribute('data-zone-id')).toBe('b')
     expect(overlay.containsFocus()).toBe(true)
   })
+
+  it('proxy labels and click records stay live across re-registration', () => {
+    const r = document.body.appendChild(document.createElement('div'))
+    const offR = registry.register(r, { id: 'r', label: 'Old' })
+    let rProxy = proxies().find((p) => p.getAttribute('data-zone-id') === 'r')!
+    expect(rProxy.getAttribute('aria-label')).toBe('Old')
+    offR()
+    registry.register(r, { id: 'r', label: 'New' })
+    rProxy = proxies().find((p) => p.getAttribute('data-zone-id') === 'r')!
+    expect(rProxy.getAttribute('aria-label')).toBe('New')
+    rProxy.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(onOpenRequest).toHaveBeenCalled()
+    const lastCall = onOpenRequest.mock.calls[onOpenRequest.mock.calls.length - 1]![0] as ZoneRecord
+    expect(lastCall.label).toBe('New')
+  })
 })

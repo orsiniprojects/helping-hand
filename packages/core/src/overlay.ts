@@ -40,7 +40,10 @@ export function createOverlay(deps: {
     proxy.setAttribute('aria-label', zone.label ?? labels.fallbackZoneLabel)
     proxy.style.cssText =
       'position:fixed;left:0;top:0;margin:0;padding:0;border:0;background:transparent;pointer-events:none'
-    proxy.addEventListener('click', () => callbacks.onOpenRequest(zone))
+    proxy.addEventListener('click', () => {
+      const live = registry.get(zone.id)
+      if (live) callbacks.onOpenRequest(live)
+    })
     return proxy
   }
 
@@ -61,6 +64,7 @@ export function createOverlay(deps: {
         proxies.set(zone.id, proxy)
       }
       rootEl.appendChild(proxy) // re-append in document order
+      proxy.setAttribute('aria-label', zone.label ?? labels.fallbackZoneLabel)
       applyState(zone.id)
     }
   }

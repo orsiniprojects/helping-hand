@@ -10,7 +10,7 @@ export function createGeometryTracker(deps: {
   let frame = 0
   let pending = false
   let offRegistry: (() => void) | null = null
-  const visibility = new Map<Element, boolean>()
+  let visibility = new WeakMap<Element, boolean>()
 
   const io = typeof IntersectionObserver !== 'undefined'
     ? new IntersectionObserver((entries) => {
@@ -76,7 +76,7 @@ export function createGeometryTracker(deps: {
       offRegistry = null
       io?.disconnect()
       ro?.disconnect()
-      visibility.clear()
+      visibility = new WeakMap()
       cancelAnimationFrame(frame)
       pending = false
     },

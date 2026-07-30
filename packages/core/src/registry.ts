@@ -39,6 +39,12 @@ export function createZoneRegistry() {
         label: options.label,
         disabled: options.disabled ?? false,
       }
+      // Guard against duplicate IDs for different elements
+      const idHolder = byId.get(record.id)
+      if (idHolder && idHolder.element !== element) {
+        console.warn(`[helpinghand] duplicate zone id "${record.id}" — replacing previous registration`)
+        drop(idHolder)
+      }
       byElement.set(element, record)
       byId.set(record.id, record)
       element.setAttribute('data-hh-zone', '')

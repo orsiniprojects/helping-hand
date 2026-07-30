@@ -10,3 +10,5 @@ export type ZoneRecord = {
   label: string | undefined
   disabled: boolean
 }
+
+export type MeasuredZone = { zone: ZoneRecord; rect: DOMRect; visible: boolean }

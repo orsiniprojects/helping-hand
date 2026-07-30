@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>helpinghand core fixture</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    header { position: sticky; top: 0; background: #eee; padding: 12px; }
+    main { padding: 16px; display: grid; gap: 16px; }
+    #card { border: 1px solid #ccc; padding: 24px; }
+    #chart { background: #dbeafe; height: 480px; }
+    #scrollbox { overflow: auto; height: 120px; border: 1px solid #ccc; }
+    #scrollbox .inner { height: 600px; padding: 8px; }
+    #tilted { transform: rotate(3deg) translateX(12px); background: #fde68a; width: 160px; }
+    .spacer { height: 1500px; }
+  </style>
+</head>
+<body>
+  <header id="site-header">Fixture <button id="toggle">?</button></header>
+  <main>
+    <button id="counter-btn">Clicked <span id="count">0</span> times</button>
+    <section id="card">Card zone <div id="chart">chart zone</div></section>
+    <div id="scrollbox"><div class="inner"><div id="boxed-zone">zone in scroller</div></div></div>
+    <div id="tilted">tilted zone</div>
+    <form id="form"><input id="field" aria-label="Sample field" /><button type="submit">Submit</button></form>
+    <div class="spacer"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+@layer helpinghand {
+  [data-hh-highlight] {
+    outline: 2px dashed var(--hh-highlight-color, #4f46e5);
+    outline-offset: 2px;
+    border-radius: var(--hh-highlight-radius, 6px);
+    transition: background-color 150ms ease, outline-color 150ms ease;
+  }
+  [data-hh-highlight][data-state='hovered'] {
+    outline-style: solid;
+    background: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 12%, transparent);
+  }
+  [data-hh-highlight][data-state='open'] {
+    outline-style: solid;
+    outline-width: 3px;
+    background: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 18%, transparent);
+  }
+  [data-hh-highlight]:focus-visible {
+    outline-style: solid;
+    outline-color: var(--hh-focus-color, #b45309);
+  }
+  [data-hh-scrim] {
+    background: var(--hh-scrim-color, rgb(0 0 0 / 0.25));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-hh-highlight] {
+      transition: none;
+    }
+  }
+}

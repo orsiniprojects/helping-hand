@@ -1,1 +1,1 @@
-[{ "path": "dist/index.js", "limit": "6 kB" }]
+[{ "path": "dist/index.js", "limit": "6 kB", "gzip": true }]

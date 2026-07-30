@@ -12,10 +12,11 @@ test.describe('desktop', () => {
     await page.click('#counter-btn')
     await expect(page.locator('#count')).toHaveText('1')
     await page.click('#toggle')
+    const before = await page.evaluate(() => window.__earlyCapture)
     await page.click('#counter-btn')
     await expect(page.locator('#count')).toHaveText('1')                       // suppressed
     expect(await page.evaluate(() => window.__lastOpen)).toBe('counter')       // routed to zone
-    expect(await page.evaluate(() => window.__earlyCapture)).toBeGreaterThan(0) // documented edge: earlier capture listener still fires
+    expect(await page.evaluate(() => window.__earlyCapture)).toBe(before + 1)  // documented edge: earlier capture listener still fires
     await page.click('#toggle')
     await page.click('#counter-btn')
     await expect(page.locator('#count')).toHaveText('2')
@@ -72,6 +73,11 @@ test.describe('desktop', () => {
     await page.keyboard.press('Enter')
     expect(await page.evaluate(() => window.__lastOpen)).toBe('counter')
     expect(await page.evaluate(() => window.__submits)).toBe(0)
+    await page.evaluate(() => (document.querySelector('#field') as HTMLInputElement).focus())
+    await page.keyboard.type('hello')
+    await page.keyboard.press('Enter')
+    expect(await page.evaluate(() => window.__submits)).toBe(0)
+    expect(await page.evaluate(() => (document.querySelector('#field') as HTMLInputElement).value)).toBe('')
   })
 
   test('active mode has no axe violations', async ({ page }) => {

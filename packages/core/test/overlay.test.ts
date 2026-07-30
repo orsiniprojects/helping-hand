@@ -115,10 +115,9 @@ describe('overlay', () => {
 
   it('proxy labels and click records stay live across re-registration', () => {
     const r = document.body.appendChild(document.createElement('div'))
-    const offR = registry.register(r, { id: 'r', label: 'Old' })
+    registry.register(r, { id: 'r', label: 'Old' })
     let rProxy = proxies().find((p) => p.getAttribute('data-zone-id') === 'r')!
     expect(rProxy.getAttribute('aria-label')).toBe('Old')
-    offR()
     registry.register(r, { id: 'r', label: 'New' })
     rProxy = proxies().find((p) => p.getAttribute('data-zone-id') === 'r')!
     expect(rProxy.getAttribute('aria-label')).toBe('New')

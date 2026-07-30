@@ -3,6 +3,7 @@ const VISUALLY_HIDDEN =
 
 export function createAnnouncer() {
   let el: HTMLElement | null = null
+  let frame = 0
   return {
     announce(text: string) {
       if (!el) {
@@ -11,10 +12,13 @@ export function createAnnouncer() {
         el.setAttribute('aria-live', 'polite')
         el.style.cssText = VISUALLY_HIDDEN
         document.body.appendChild(el)
+        frame = requestAnimationFrame(() => { if (el) el.textContent = text })
+        return
       }
       el.textContent = text
     },
     destroy() {
+      cancelAnimationFrame(frame)
       el?.remove()
       el = null
     },

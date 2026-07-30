@@ -88,4 +88,38 @@ describe('createHelpingHand facade', () => {
     local.destroy()
     expect(add.mock.calls.length - remove.mock.calls.length).toBe(0)
   })
+
+  it('re-entrant deactivate from onActiveChange tears down cleanly', () => {
+    let deactivateOnTrue = false
+    const local = createHelpingHand({
+      onActiveChange: (active) => {
+        if (active && deactivateOnTrue) local.deactivate()
+      },
+    })
+    deactivateOnTrue = true
+    local.activate()
+    expect(local.getState()).toEqual({ active: false })
+    expect(document.documentElement.hasAttribute('data-hh-active')).toBe(false)
+    expect(document.querySelector('[data-hh-overlay]')).toBeNull()
+    local.destroy()
+  })
+
+  it('re-entrant deactivate from onZoneOpenChange leaves instance recoverable', () => {
+    const el = document.body.appendChild(document.createElement('div'))
+    const local = createHelpingHand({
+      onZoneOpenChange: (id) => {
+        if (id !== null) local.deactivate()
+      },
+    })
+    local.registerZone(el, { id: 'z' })
+    local.activate()
+    local.openZone('z')
+    expect(local.getState()).toEqual({ active: false })
+    expect(document.documentElement.hasAttribute('data-hh-active')).toBe(false)
+    expect(document.querySelector('[data-hh-overlay]')).toBeNull()
+    local.activate()
+    expect(document.documentElement.hasAttribute('data-hh-active')).toBe(true)
+    expect(document.querySelector('[data-hh-overlay]')).not.toBeNull()
+    local.destroy()
+  })
 })

@@ -55,6 +55,7 @@ describe('overlay', () => {
     expect(proxies()[0]!.getAttribute('aria-haspopup')).toBe('dialog')
     expect(proxies()[0]!.style.pointerEvents).toBe('none')
     expect(proxies()[0]!.getAttribute('data-state')).toBe('idle')
+    expect(proxies()[0]!.style.cssText).toContain('var(--hh-highlight-bg, transparent)')
   })
 
   it('live-syncs proxies with the registry', () => {

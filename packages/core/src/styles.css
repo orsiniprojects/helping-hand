@@ -7,12 +7,12 @@
   }
   [data-hh-highlight][data-state='hovered'] {
     outline-style: solid;
-    background: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 12%, transparent);
+    --hh-highlight-bg: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 12%, transparent);
   }
   [data-hh-highlight][data-state='open'] {
     outline-style: solid;
     outline-width: 3px;
-    background: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 18%, transparent);
+    --hh-highlight-bg: color-mix(in srgb, var(--hh-highlight-color, #4f46e5) 18%, transparent);
   }
   [data-hh-highlight]:focus-visible {
     outline-style: solid;

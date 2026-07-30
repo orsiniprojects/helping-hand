@@ -39,7 +39,7 @@ export function createOverlay(deps: {
     proxy.setAttribute('aria-haspopup', 'dialog')
     proxy.setAttribute('aria-label', zone.label ?? labels.fallbackZoneLabel)
     proxy.style.cssText =
-      'position:fixed;left:0;top:0;margin:0;padding:0;border:0;background:transparent;pointer-events:none'
+      'position:fixed;left:0;top:0;margin:0;padding:0;border:0;background:var(--hh-highlight-bg, transparent);pointer-events:none'
     proxy.addEventListener('click', () => {
       const live = registry.get(zone.id)
       if (live) callbacks.onOpenRequest(live)

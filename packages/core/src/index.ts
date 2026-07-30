@@ -79,7 +79,9 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
 
   let prev: HelpingHandState = store.getState()
   const offStore = store.subscribe((s) => {
-    if (s.active && !prev.active) {
+    const was = prev
+    prev = s
+    if (s.active && !was.active) {
       document.documentElement.setAttribute('data-hh-active', '')
       overlay.mount()
       interceptor.install()
@@ -87,7 +89,7 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
       cursor.apply()
       announcer.announce(formatLabel(labels.announceEnter, { count: registry.count() }))
       config.onActiveChange?.(true)
-    } else if (!s.active && prev.active) {
+    } else if (!s.active && was.active) {
       geometry.stop()
       interceptor.uninstall()
       overlay.unmount()
@@ -97,16 +99,15 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
       announcer.announce(labels.announceExit)
       config.onActiveChange?.(false)
     }
-    const prevOpen = prev.active ? prev.openZoneId : null
+    const prevOpen = was.active ? was.openZoneId : null
     const nextOpen = s.active ? s.openZoneId : null
     if (prevOpen !== nextOpen) {
       overlay.setOpenZone(nextOpen)
       config.onZoneOpenChange?.(nextOpen)
     }
-    const prevHover = prev.active ? prev.hoveredZoneId : null
+    const prevHover = was.active ? was.hoveredZoneId : null
     const nextHover = s.active ? s.hoveredZoneId : null
     if (prevHover !== nextHover) overlay.setHoveredZone(nextHover)
-    prev = s
   })
 
   const offModeShortcut = parsedShortcut

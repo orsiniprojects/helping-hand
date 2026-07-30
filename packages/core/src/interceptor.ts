@@ -55,9 +55,16 @@ export function createInterceptor(deps: {
       callbacks.onShortcutToggle()
       return
     }
-    if (isExempt(e)) return
-    if (k.key === 'Escape') callbacks.onEscape()
-    else if (k.key === 'Tab') callbacks.onTabAway(k.shiftKey)
+    const path = e.composedPath()
+    const exempt = path.some((t) => t instanceof Element && t.hasAttribute('data-hh-ui'))
+    if (k.key === 'Escape') {
+      const inOverlay = path.some((t) => t instanceof Element && t.hasAttribute('data-hh-overlay'))
+      if (!inOverlay) callbacks.onEscape() // overlay's own handler owns Escape inside its root
+      if (!exempt) suppress(e)
+      return
+    }
+    if (exempt) return
+    if (k.key === 'Tab') callbacks.onTabAway(k.shiftKey)
     suppress(e)
   }
 

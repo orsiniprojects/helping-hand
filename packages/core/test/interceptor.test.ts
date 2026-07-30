@@ -87,6 +87,28 @@ describe('interceptor', () => {
     expect(cb.onShortcutToggle).toHaveBeenCalledTimes(1)
   })
 
+  it('Escape on exempt UI outside the overlay escalates without suppression', () => {
+    const uiHandler = vi.fn()
+    uiEl.addEventListener('keydown', uiHandler)
+    uiEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    expect(cb.onEscape).toHaveBeenCalledTimes(1)
+    expect(uiHandler).toHaveBeenCalledTimes(1)
+  })
+
+  it('Escape inside the overlay root is deferred to the overlay', () => {
+    const overlayRoot = document.createElement('div')
+    overlayRoot.setAttribute('data-hh-ui', '')
+    overlayRoot.setAttribute('data-hh-overlay', '')
+    const proxyBtn = document.createElement('button')
+    overlayRoot.appendChild(proxyBtn)
+    document.body.appendChild(overlayRoot)
+    const overlayHandler = vi.fn()
+    overlayRoot.addEventListener('keydown', overlayHandler)
+    proxyBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    expect(cb.onEscape).not.toHaveBeenCalled()
+    expect(overlayHandler).toHaveBeenCalledTimes(1)
+  })
+
   it('drives onHover from pointermove without suppressing it', () => {
     const moveHandler = vi.fn()
     zoneEl.addEventListener('pointermove', moveHandler)

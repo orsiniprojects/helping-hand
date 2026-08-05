@@ -1,0 +1,117 @@
+@layer helpinghand {
+  /* ── Explainer shells ──────────────────────────────────────────────── */
+  [data-hh-explainer] {
+    z-index: calc(var(--hh-z, 2147483000) + 1);
+  }
+
+  [data-hh-explainer] [data-presentation='popover'],
+  [data-presentation='popover'][data-hh-explainer] {
+    box-sizing: border-box;
+    max-width: min(24rem, calc(100vw - 16px));
+    background: var(--hh-explainer-bg, #ffffff);
+    color: var(--hh-explainer-fg, #1f2937);
+    border: 1px solid var(--hh-explainer-border, rgb(0 0 0 / 0.12));
+    border-radius: var(--hh-explainer-radius, 10px);
+    box-shadow: var(--hh-explainer-shadow, 0 8px 24px rgb(0 0 0 / 0.16));
+    padding: var(--hh-explainer-padding, 12px 14px);
+  }
+
+  [data-hh-arrow] {
+    width: 10px;
+    height: 10px;
+  }
+  [data-hh-arrow]::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: var(--hh-explainer-bg, #ffffff);
+    border: 1px solid var(--hh-explainer-border, rgb(0 0 0 / 0.12));
+  }
+  [data-hh-arrow][data-side='top']::before { border-top: 0; border-left: 0; }
+  [data-hh-arrow][data-side='bottom']::before { border-bottom: 0; border-right: 0; }
+  [data-hh-arrow][data-side='left']::before { border-bottom: 0; border-left: 0; }
+  [data-hh-arrow][data-side='right']::before { border-top: 0; border-right: 0; }
+
+  [data-presentation='sheet'] {
+    box-sizing: border-box;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: calc(var(--hh-z, 2147483000) + 1);
+    max-height: min(80dvh, 100%);
+    overflow: auto;
+    background: var(--hh-explainer-bg, #ffffff);
+    color: var(--hh-explainer-fg, #1f2937);
+    border-radius: var(--hh-sheet-radius, 16px) var(--hh-sheet-radius, 16px) 0 0;
+    box-shadow: var(--hh-explainer-shadow, 0 -8px 32px rgb(0 0 0 / 0.24));
+    padding: var(--hh-sheet-padding, 24px 16px 16px);
+  }
+  [data-presentation='sheet']::before {
+    /* drag handle */
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--hh-sheet-handle, rgb(0 0 0 / 0.28));
+    margin: 0 auto 12px;
+  }
+
+  [data-hh-close] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--hh-close-bg, rgb(0 0 0 / 0.08));
+    color: var(--hh-close-fg, #1f2937);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  [data-hh-close]:hover { background: var(--hh-close-bg-hover, rgb(0 0 0 / 0.14)); }
+  [data-hh-close]:focus-visible { outline: 2px solid var(--hh-focus-color, #b45309); outline-offset: 2px; }
+
+  /* ── Trigger FAB (opt-in via floating) ─────────────────────────────── */
+  [data-hh-trigger][data-floating] {
+    position: fixed;
+    z-index: var(--hh-z, 2147483000);
+    width: var(--hh-fab-size, 48px);
+    height: var(--hh-fab-size, 48px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--hh-fab-bg, #4f46e5); /* 6.3:1 on white — clears the 3:1 non-text floor */
+    color: var(--hh-fab-fg, #ffffff);
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.24);
+    cursor: pointer;
+  }
+  [data-hh-trigger][data-floating]:focus-visible {
+    outline: 2px solid var(--hh-focus-color, #b45309);
+    outline-offset: 2px;
+  }
+  [data-hh-trigger][data-floating][aria-pressed='true'] {
+    background: var(--hh-fab-bg-active, #312e81);
+  }
+  [data-hh-trigger][data-floating][data-position='bottom-right'] { right: 16px; bottom: 16px; }
+  [data-hh-trigger][data-floating][data-position='bottom-left'] { left: 16px; bottom: 16px; }
+  [data-hh-trigger][data-floating][data-position='top-right'] { right: 16px; top: 16px; }
+  [data-hh-trigger][data-floating][data-position='top-left'] { left: 16px; top: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-hh-explainer], [data-presentation='sheet'], [data-hh-trigger][data-floating] {
+      transition: none;
+    }
+  }
+}

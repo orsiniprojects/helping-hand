@@ -12,6 +12,7 @@ jobs:
         with: { node-version: 20, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: node -e "const p=require('./packages/core/package.json'); if (p.dependencies) { console.error('core must stay zero-dependency'); process.exit(1) }"
+      - run: node -e "const p=require('./packages/react/package.json'); const deps=Object.keys(p.dependencies||{}); if (deps.length!==1||deps[0]!=='@helpinghand/core') { console.error('react runtime deps must be exactly [@helpinghand/core], got '+JSON.stringify(deps)); process.exit(1) }"
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
@@ -19,3 +20,6 @@ jobs:
       - run: pnpm --filter @helpinghand/core e2e
       - run: pnpm --filter @helpinghand/core size
       - run: pnpm --filter @helpinghand/core check:publish
+      - run: pnpm --filter @helpinghand/react size
+      - run: pnpm --filter @helpinghand/react check:publish
+      - run: pnpm --filter @helpinghand/react check:client

@@ -1,0 +1,1 @@
+[{ "path": "dist/index.js", "limit": "10 kB", "gzip": true, "ignore": ["react", "react-dom", "@base-ui/react"] }]

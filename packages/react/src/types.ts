@@ -32,6 +32,7 @@ export type PopoverPartProps = {
 export type SheetPartProps = {
   root?: Omit<Drawer.Root.Props, HostOwnedRootProps>
   portal?: Omit<Drawer.Portal.Props, 'children'>
+  viewport?: Omit<Drawer.Viewport.Props, 'children'>
   popup?: Omit<Drawer.Popup.Props, 'children'>
   content?: Omit<Drawer.Content.Props, 'children'>
 }

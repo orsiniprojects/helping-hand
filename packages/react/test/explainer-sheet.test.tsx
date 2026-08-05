@@ -32,7 +32,7 @@ const sheet = () => document.querySelector('[data-presentation="sheet"]')
 
 afterEach(() => {
   document.documentElement.removeAttribute('data-hh-active')
-  setMediaQuery(SHEET_MEDIA, false)
+  act(() => setMediaQuery(SHEET_MEDIA, false))
   vi.restoreAllMocks()
 })
 
@@ -45,9 +45,8 @@ describe('explainer host — sheet', () => {
     await screen.findByText('Sheet content')
     const popup = sheet()!
     expect(popup).not.toBeNull()
-    expect(popup.hasAttribute('data-hh-ui')).toBe(true)
-    expect(popup.hasAttribute('data-hh-overlay')).toBe(true)
-    expect(popup.hasAttribute('data-hh-explainer')).toBe(true)
+    const container = popup.closest('[data-hh-ui][data-hh-overlay][data-hh-explainer]')
+    expect(container).not.toBeNull()
     expect(popup.getAttribute('aria-label')).toBe('Zone one')
     expect(popup.getAttribute('role')).toBe('dialog')
   })
@@ -101,7 +100,7 @@ describe('explainer host — sheet', () => {
     render(
       <App
         providerProps={{ zoneDefaults: { sheetProps: { popup: { className: 'themed' } } } }}
-        zoneProps={{ sheetProps: { popup: { id: 'from-zone' } } }}
+        zoneProps={{ sheetProps: { popup: { id: 'from-zone' }, viewport: { className: 'viewport-themed' } } }}
       />,
     )
     act(() => hh.activate())
@@ -110,5 +109,7 @@ describe('explainer host — sheet', () => {
     const popup = sheet()!
     expect(popup.id).toBe('from-zone')
     expect(popup.classList.contains('themed')).toBe(true)
+    const container = popup.closest('[data-hh-ui][data-hh-overlay][data-hh-explainer]')!
+    expect(container.classList.contains('viewport-themed')).toBe(true)
   })
 })

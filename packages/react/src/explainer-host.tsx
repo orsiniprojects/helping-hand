@@ -81,7 +81,9 @@ export function ExplainerHost() {
   // scroll lock, focus trap, and outside pointer blocking would break the native-scroll promise
   // (§2), the SR-tree promise (§6), and zone-switching clicks. Integrators can still opt into
   // any `modal` value through `sheetProps.root`. No `Drawer.Backdrop` is rendered — dimming is
-  // core's `scrim`, and a backdrop would swallow the click-table semantics.
+  // core's `scrim`, and a backdrop would swallow the click-table semantics. Viewport is required
+  // by Base UI for swipe handling and touch scroll locking; the data-hh attributes live on it as
+  // the outermost portalled element.
   return (
     <Drawer.Root
       key={openZoneId}
@@ -91,20 +93,24 @@ export function ExplainerHost() {
       modal={parts.root?.modal ?? false}
     >
       <Drawer.Portal {...parts.portal}>
-        <Drawer.Popup
-          aria-label={ariaLabel}
-          {...parts.popup}
+        <Drawer.Viewport
+          {...parts.viewport}
           data-hh-ui=""
           data-hh-overlay=""
           data-hh-explainer=""
-          data-presentation="sheet"
-          finalFocus={finalFocusToProxy}
         >
-          <Drawer.Content {...parts.content}>{meta.content}</Drawer.Content>
-          <Drawer.Close data-hh-close="" aria-label={labels.close}>
-            ×
-          </Drawer.Close>
-        </Drawer.Popup>
+          <Drawer.Popup
+            aria-label={ariaLabel}
+            {...parts.popup}
+            data-presentation="sheet"
+            finalFocus={finalFocusToProxy}
+          >
+            <Drawer.Content {...parts.content}>{meta.content}</Drawer.Content>
+            <Drawer.Close data-hh-close="" aria-label={labels.close}>
+              ×
+            </Drawer.Close>
+          </Drawer.Popup>
+        </Drawer.Viewport>
       </Drawer.Portal>
     </Drawer.Root>
   )

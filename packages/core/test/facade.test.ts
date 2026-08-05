@@ -37,19 +37,32 @@ describe('createHelpingHand facade', () => {
     expect(onActiveChange).toHaveBeenCalledWith(false)
   })
 
-  it('zone click opens; miss closes then reports; Esc ladder closes then exits', () => {
+  it('zone click opens; a closing miss is silent; a true miss reports; Esc ladder works', () => {
     hh.activate()
     zoneEl.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     expect(onZoneOpenChange).toHaveBeenCalledWith('z1')
     expect(hh.getState()).toMatchObject({ active: true, openZoneId: 'z1' })
     document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 1, clientY: 2 }))
     expect(onZoneOpenChange).toHaveBeenCalledWith(null)
-    expect(onZoneMiss).toHaveBeenCalledWith({ x: 1, y: 2 })
+    expect(onZoneMiss).not.toHaveBeenCalled()          // closing click ≠ telemetry (spec §2 click table)
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 3, clientY: 4 }))
+    expect(onZoneMiss).toHaveBeenCalledTimes(1)
+    expect(onZoneMiss).toHaveBeenCalledWith({ x: 3, y: 4 })
     zoneEl.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
     expect(hh.getState()).toMatchObject({ active: true, openZoneId: null })
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
     expect(hh.getState()).toEqual({ active: false })
+  })
+
+  it('announces the singular label when exactly one zone is registered', () => {
+    hh.activate()
+    expect(document.querySelector('[data-hh-live]')!.textContent).toContain('1 topic.')
+    hh.deactivate()
+    const extra = hh.registerZone(document.body.appendChild(document.createElement('div')), { id: 'z2' })
+    hh.activate()
+    expect(document.querySelector('[data-hh-live]')!.textContent).toContain('2 topics')
+    extra()
   })
 
   it('hover stamps data-hh-hover on the zone element', () => {

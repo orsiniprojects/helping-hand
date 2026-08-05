@@ -22,11 +22,13 @@ test.describe('desktop', () => {
     await expect(page.locator('#count')).toHaveText('2')
   })
 
-  test('misses close the explainer and are reported; Esc ladder works', async ({ page }) => {
+  test('a closing miss is silent, a true miss reports; Esc ladder works', async ({ page }) => {
     await page.click('#toggle')
     await page.click('#counter-btn')
     await page.click('body', { position: { x: 5, y: 500 } })
     expect(await page.evaluate(() => window.__lastOpen)).toBeNull()
+    expect(await page.evaluate(() => window.__misses.length)).toBe(0)  // closing click ≠ telemetry
+    await page.click('body', { position: { x: 5, y: 500 } })
     expect(await page.evaluate(() => window.__misses.length)).toBe(1)
     await page.click('#counter-btn')
     await page.keyboard.press('Escape')

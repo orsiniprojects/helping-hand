@@ -1,11 +1,13 @@
 export type HelpingHandLabels = {
   announceEnter: string
+  announceEnterOne: string
   announceExit: string
   fallbackZoneLabel: string
 }
 
 export const defaultLabels: HelpingHandLabels = {
   announceEnter: 'Explore mode on — {count} topics. Tab between topics, Enter to open, Escape to exit.',
+  announceEnterOne: 'Explore mode on — 1 topic. Tab to it, Enter to open, Escape to exit.',
   announceExit: 'Explore mode off.',
   fallbackZoneLabel: 'Help topic',
 }

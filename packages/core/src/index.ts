@@ -60,7 +60,10 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
       onZoneClick: (zone) => store.openZone(zone.id),
       onMiss: (point) => {
         const s = store.getState()
-        if (s.active && s.openZoneId) store.close()
+        if (s.active && s.openZoneId) {
+          store.close()
+          return // spec §2 click table: a click that closes an explainer is not a help request
+        }
         config.onZoneMiss?.(point)
       },
       onHover: (zone) => {
@@ -89,7 +92,8 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
       interceptor.install()
       geometry.start()
       cursor.apply()
-      announcer.announce(formatLabel(labels.announceEnter, { count: registry.count() }))
+      const count = registry.count()
+      announcer.announce(formatLabel(count === 1 ? labels.announceEnterOne : labels.announceEnter, { count }))
       config.onActiveChange?.(true)
     } else if (!s.active && was.active) {
       geometry.stop()

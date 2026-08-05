@@ -8,6 +8,8 @@ describe('labels', () => {
   })
   it('ships complete defaults', () => {
     expect(defaultLabels.announceEnter).toContain('{count}')
+    expect(defaultLabels.announceEnterOne).toContain('1 topic')
+    expect(defaultLabels.announceEnterOne).not.toContain('topics')
     expect(defaultLabels.announceExit.length).toBeGreaterThan(0)
     expect(defaultLabels.fallbackZoneLabel.length).toBeGreaterThan(0)
   })

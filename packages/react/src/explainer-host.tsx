@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Popover } from '@base-ui/react/popover'
+import { Drawer } from '@base-ui/react/drawer'
 import type { HelpingHandState } from '@helpinghand/core'
 import { useHelpingHandContext } from './context'
 import { mergePartBags, resolvePresentation } from './presentation'
@@ -75,5 +76,36 @@ export function ExplainerHost() {
     )
   }
 
-  return null // sheet presentation lands in the next task
+  const parts = mergePartBags(zoneDefaults.sheetProps ?? {}, meta.sheetProps ?? {})
+  // Why modal={parts.root?.modal ?? false}: Drawer (like Dialog) defaults to modal `true` —
+  // scroll lock, focus trap, and outside pointer blocking would break the native-scroll promise
+  // (§2), the SR-tree promise (§6), and zone-switching clicks. Integrators can still opt into
+  // any `modal` value through `sheetProps.root`. No `Drawer.Backdrop` is rendered — dimming is
+  // core's `scrim`, and a backdrop would swallow the click-table semantics.
+  return (
+    <Drawer.Root
+      key={openZoneId}
+      {...parts.root}
+      open
+      onOpenChange={onOpenChange}
+      modal={parts.root?.modal ?? false}
+    >
+      <Drawer.Portal {...parts.portal}>
+        <Drawer.Popup
+          aria-label={ariaLabel}
+          {...parts.popup}
+          data-hh-ui=""
+          data-hh-overlay=""
+          data-hh-explainer=""
+          data-presentation="sheet"
+          finalFocus={finalFocusToProxy}
+        >
+          <Drawer.Content {...parts.content}>{meta.content}</Drawer.Content>
+          <Drawer.Close data-hh-close="" aria-label={labels.close}>
+            ×
+          </Drawer.Close>
+        </Drawer.Popup>
+      </Drawer.Portal>
+    </Drawer.Root>
+  )
 }

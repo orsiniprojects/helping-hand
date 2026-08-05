@@ -23,7 +23,8 @@ export type PopoverPartProps = {
   portal?: Omit<Popover.Portal.Props, 'children'>
   /** `anchor` is host-owned: always the zone element. */
   positioner?: Omit<Popover.Positioner.Props, 'anchor' | 'children'>
-  popup?: Omit<Popover.Popup.Props, 'children'>
+  /** `finalFocus` is host-owned — focus returns to the zone's overlay proxy on close (spec §6 focus contract). `initialFocus` passes through (honored). */
+  popup?: Omit<Popover.Popup.Props, 'children' | 'finalFocus'>
   /** true renders a default arrow ([data-hh-arrow], styled by the optional stylesheet); an object passes Popover.Arrow props. */
   arrow?: boolean | Popover.Arrow.Props
 }
@@ -33,7 +34,8 @@ export type SheetPartProps = {
   root?: Omit<Drawer.Root.Props, HostOwnedRootProps>
   portal?: Omit<Drawer.Portal.Props, 'children'>
   viewport?: Omit<Drawer.Viewport.Props, 'children'>
-  popup?: Omit<Drawer.Popup.Props, 'children'>
+  /** `finalFocus` is host-owned — focus returns to the zone's overlay proxy on close (spec §6 focus contract). `initialFocus` passes through (honored). */
+  popup?: Omit<Drawer.Popup.Props, 'children' | 'finalFocus'>
   content?: Omit<Drawer.Content.Props, 'children'>
 }
 
@@ -93,7 +95,8 @@ export interface UseHelpingHandZoneReturn {
 
 /** Zone renders a plain <div data-hh-zone> by default; `render` merges onto your own element
  * (Base UI render-prop convention). NOTE: `id` here is the ZONE id, not the DOM id — set a DOM
- * id via render={<div id="…" />}. */
+ * id via render={<div id="…" />}. `content` is also omitted — React's generic HTML `content`
+ * attribute (`string`, RDFa) would conflict with `UseHelpingHandZoneOptions.content: React.ReactNode`. */
 export interface HelpingHandZoneProps
   extends Omit<useRender.ComponentProps<'div'>, 'id' | 'content'>, UseHelpingHandZoneOptions {}
 

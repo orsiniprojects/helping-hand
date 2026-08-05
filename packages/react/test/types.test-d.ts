@@ -9,6 +9,8 @@ describe('public types', () => {
     expectTypeOf<NonNullable<PopoverPartProps['root']>>().not.toHaveProperty('open')
     expectTypeOf<NonNullable<PopoverPartProps['root']>>().not.toHaveProperty('onOpenChange')
     expectTypeOf<NonNullable<SheetPartProps['root']>>().not.toHaveProperty('open')
+    expectTypeOf<NonNullable<PopoverPartProps['popup']>>().not.toHaveProperty('finalFocus')
+    expectTypeOf<NonNullable<SheetPartProps['popup']>>().not.toHaveProperty('finalFocus')
   })
 
   it('zone id is the zone id, presentation is the closed union, hook shape is exact', () => {

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createHelpingHand, defaultLabels, type HelpingHand } from '@helpinghand/core'
 import { HelpingHandContext, type HelpingHandContextValue } from './context'
+import { ExplainerHost } from './explainer-host'
 import { createZoneMetaStore } from './meta-store'
 import type { HelpingHandProviderProps, HelpingHandReactLabels } from './types'
 
@@ -81,5 +82,10 @@ export function HelpingHandProvider(props: HelpingHandProviderProps) {
     [engine, metaStore, labels, presentation, sheetMedia, zoneDefaults],
   )
 
-  return <HelpingHandContext.Provider value={value}>{children}</HelpingHandContext.Provider>
+  return (
+    <HelpingHandContext.Provider value={value}>
+      {children}
+      <ExplainerHost />
+    </HelpingHandContext.Provider>
+  )
 }

@@ -71,13 +71,13 @@
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: var(--hh-close-bg, rgb(0 0 0 / 0.08));
-    color: var(--hh-close-fg, #1f2937);
+    background: var(--hh-close-bg, rgb(0 0 0 / 0.5)); /* 0.5 black on white ≈ #808080 — 3.9:1 fill vs sheet, 3.9:1 glyph vs fill: clears the 3:1 non-text floor */
+    color: var(--hh-close-fg, #ffffff);
     font-size: 18px;
     line-height: 1;
     cursor: pointer;
   }
-  [data-hh-close]:hover { background: var(--hh-close-bg-hover, rgb(0 0 0 / 0.14)); }
+  [data-hh-close]:hover { background: var(--hh-close-bg-hover, rgb(0 0 0 / 0.65)); }
   [data-hh-close]:focus-visible { outline: 2px solid var(--hh-focus-color, #b45309); outline-offset: 2px; }
 
   /* ── Trigger FAB (opt-in via floating) ─────────────────────────────── */

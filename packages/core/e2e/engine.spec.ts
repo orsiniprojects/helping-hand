@@ -87,15 +87,37 @@ test.describe('desktop', () => {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
     expect(results.violations).toEqual([])
   })
+
+  test('transformed zones get pixel-accurate proxy geometry', async ({ page }) => {
+    await page.click('#toggle')
+    const zone = (await page.locator('#tilted').boundingBox())!
+    const proxy = (await page.locator('[data-hh-highlight][data-zone-id="tilted"]').boundingBox())!
+    expect(Math.abs(proxy.x - zone.x)).toBeLessThan(2)
+    expect(Math.abs(proxy.y - zone.y)).toBeLessThan(2)
+    expect(Math.abs(proxy.width - zone.width)).toBeLessThan(2)
+    expect(Math.abs(proxy.height - zone.height)).toBeLessThan(2)
+  })
+
+  test('zones scrolled out of an inner container are culled from the overlay', async ({ page }) => {
+    await page.click('#toggle')
+    const proxy = page.locator('[data-hh-highlight][data-zone-id="boxed"]')
+    await expect(proxy).toBeVisible()
+    await page.locator('#scrollbox').evaluate((el) => { el.scrollTop = 400 })
+    await expect(proxy).toBeHidden()   // IntersectionObserver flags visible:false → display:none
+    await page.locator('#scrollbox').evaluate((el) => { el.scrollTop = 0 })
+    await expect(proxy).toBeVisible()
+  })
 })
 
 test.describe('mobile', () => {
   test.skip(({ isMobile }) => !isMobile)
 
   test('tap opens zones without firing app handlers; touch scroll still works', async ({ page }) => {
+    await page.tap('#counter-btn')
+    await expect(page.locator('#count')).toHaveText('1')   // positive control: taps land while off
     await page.tap('#toggle')
     await page.tap('#counter-btn')
-    await expect(page.locator('#count')).toHaveText('0')
+    await expect(page.locator('#count')).toHaveText('1')   // suppressed while active
     expect(await page.evaluate(() => window.__lastOpen)).toBe('counter')
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Input.synthesizeScrollGesture', { x: 200, y: 400, yDistance: -300, speed: 800 })

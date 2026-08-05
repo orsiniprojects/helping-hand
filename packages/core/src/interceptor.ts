@@ -25,8 +25,14 @@ export function createInterceptor(deps: {
   let active = false
   let hoverFrame = 0
 
-  const isExempt = (e: Event) =>
-    e.composedPath().some((t) => t instanceof Element && t.hasAttribute('data-hh-ui'))
+  // INVARIANT: data-hh-overlay must only ever appear on elements that ALSO carry data-hh-ui.
+  // Overlay-marked containers are exempt UI that own Escape themselves (the core overlay root;
+  // the React explainer host). An element with data-hh-overlay but without data-hh-ui would have
+  // its events suppressed while also muting the Escape ladder — a dead zone. (m2-planning-inputs)
+  const pathHas = (path: EventTarget[], attribute: string) =>
+    path.some((t) => t instanceof Element && t.hasAttribute(attribute))
+
+  const isExempt = (e: Event) => pathHas(e.composedPath(), 'data-hh-ui')
 
   const suppress = (e: Event) => {
     e.preventDefault()
@@ -56,9 +62,9 @@ export function createInterceptor(deps: {
       return
     }
     const path = e.composedPath()
-    const exempt = path.some((t) => t instanceof Element && t.hasAttribute('data-hh-ui'))
+    const exempt = pathHas(path, 'data-hh-ui')
     if (k.key === 'Escape') {
-      const inOverlay = path.some((t) => t instanceof Element && t.hasAttribute('data-hh-overlay'))
+      const inOverlay = pathHas(path, 'data-hh-overlay')
       if (!inOverlay) callbacks.onEscape() // overlay's own handler owns Escape inside its root
       if (!exempt) suppress(e)
       return
@@ -71,7 +77,7 @@ export function createInterceptor(deps: {
   const onPointerMove = (e: Event) => {
     cancelAnimationFrame(hoverFrame)
     const path = e.composedPath() // captured synchronously — empty once the event is done dispatching
-    const exempt = path.some((t) => t instanceof Element && t.hasAttribute('data-hh-ui'))
+    const exempt = pathHas(path, 'data-hh-ui')
     hoverFrame = requestAnimationFrame(() => {
       callbacks.onHover(exempt ? null : registry.resolveFromPath(path) ?? null)
     })

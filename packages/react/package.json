@@ -4,18 +4,28 @@
   "description": "React bindings for helpinghand: explore mode for your app — Provider, Zone, Button, and a Base UI-powered explainer host.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./styles.css": "./dist/styles.css"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && cp src/styles.css dist/styles.css",
     "test": "vitest run",
@@ -29,25 +39,26 @@
     "@helpinghand/core": "workspace:^"
   },
   "peerDependencies": {
+    "@base-ui/react": "^1.3.0",
     "react": ">=18",
-    "react-dom": ">=18",
-    "@base-ui/react": "^1.3.0"
+    "react-dom": ">=18"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@base-ui/react": "^1.6.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@size-limit/preset-small-lib": "^11.1.6",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^25.0.1",
+    "publint": "^0.2.12",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "size-limit": "^11.1.6",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8",
-    "jsdom": "^25.0.1",
-    "size-limit": "^11.1.6",
-    "@size-limit/preset-small-lib": "^11.1.6",
-    "publint": "^0.2.12",
-    "@arethetypeswrong/cli": "^0.18.5"
+    "vitest": "^2.1.8"
   }
 }

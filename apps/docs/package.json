@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "eslint --max-warnings 0 ."
+    "lint": "eslint --max-warnings 0 .",
+    "e2e": "next build && playwright test",
+    "e2e:only": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -18,11 +20,14 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.23.0",
     "eslint-config-next": "^16.3.0",
+    "serve": "^14.2.6",
     "typescript": "^5.7.2"
   }
 }

@@ -6,3 +6,6 @@ test-results/
 .turbo/
 .superpowers/
 .claude/
+.next/
+out/
+*.tsbuildinfo

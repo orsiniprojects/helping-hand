@@ -9,7 +9,9 @@
    README points at the scoped packages. Decision at publish time; nothing in this repo.
 3. **Token:** npm → Access Tokens → Granular, packages+scopes: `@helpinghand`, permission:
    Read/Write → save as the `NPM_TOKEN` repository secret.
-4. Master must be green (both CI jobs) with version consts in sync.
+4. **Repo setting:** Settings → Actions → General → enable "Allow GitHub Actions to create
+   and approve pull requests" — the version-PR job needs it to open the Version Packages PR.
+5. Master must be green (both CI jobs) with version consts in sync.
 
 ## Day to day
 
@@ -34,3 +36,5 @@ lockfile, so the sync check stays green.
 - Never unpublish — `npm deprecate` instead.
 - Packages version independently; react's dependency on core is bumped automatically
   (`updateInternalDependencies: "patch"`).
+- Consider `npm publish --provenance` (needs `id-token: write` on the publish job) once
+  publishing is routine — free supply-chain attestation for a public repo.

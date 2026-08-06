@@ -23,7 +23,10 @@
     "typecheck": "tsc -p tsconfig.json",
     "size": "size-limit",
     "check:publish": "publint && attw --pack . --exclude-entrypoints ./styles.css",
-    "check:client": "node scripts/check-client-directive.mjs"
+    "check:client": "node scripts/check-client-directive.mjs",
+    "check:tarball": "node ../../scripts/check-tarball-contents.mjs",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE','LICENSE')\"",
+    "postpack": "node -e \"require('node:fs').rmSync('LICENSE',{force:true})\""
   },
   "dependencies": {
     "@helpinghand/core": "workspace:^"

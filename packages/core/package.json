@@ -23,7 +23,10 @@
     "typecheck": "tsc -p tsconfig.json",
     "e2e": "playwright test",
     "size": "size-limit",
-    "check:publish": "publint && attw --pack . --exclude-entrypoints ./styles.css"
+    "check:publish": "publint && attw --pack . --exclude-entrypoints ./styles.css",
+    "check:tarball": "node ../../scripts/check-tarball-contents.mjs",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE','LICENSE')\"",
+    "postpack": "node -e \"require('node:fs').rmSync('LICENSE',{force:true})\""
   },
   "devDependencies": {
     "tsup": "^8.3.5",

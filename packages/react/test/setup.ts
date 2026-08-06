@@ -85,7 +85,6 @@ if (typeof window !== 'undefined') {
 }
 
 declare global {
-  // eslint-disable-next-line no-var
   var setMediaQuery: (query: string, matches: boolean) => void
 }
 

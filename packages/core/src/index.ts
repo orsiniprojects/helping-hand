@@ -43,7 +43,8 @@ export function createHelpingHand(config: HelpingHandConfig = {}) {
   }
 
   function toggle() {
-    store.getState().active ? store.deactivate() : store.activate()
+    if (store.getState().active) store.deactivate()
+    else store.activate()
   }
 
   const overlay = createOverlay({

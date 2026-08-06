@@ -14,7 +14,7 @@ export function ScrollSticky() {
   return (
     <section className="card" data-testid="card-scroll">
       <h2>Scroll container + sticky</h2>
-      <div className="scrollbox" data-testid="scrollbox">
+      <div className="scrollbox" data-testid="scrollbox" tabIndex={0} role="region" aria-label="Scrollable demo content">
         <HelpingHand.Zone
           id="pg-sticky"
           label="Sticky heading"

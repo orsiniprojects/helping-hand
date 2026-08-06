@@ -43,7 +43,7 @@ test.describe('a11y', () => {
     await page.goto('/playground/')
     await page.click('[data-hh-trigger]')
     const proxy = page.locator('[data-hh-highlight][data-zone-id="pg-counter"]')
-    await expect(proxy).toHaveAttribute('role', 'button')
+    await expect(proxy).toHaveRole('button')
     await expect(proxy).toHaveAttribute('aria-haspopup', 'dialog')
     await expect(proxy).toHaveAttribute('aria-expanded', 'false')
     await page.getByTestId('card-counter').getByRole('heading').click()

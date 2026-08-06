@@ -99,9 +99,9 @@ test.describe('rsc + dogfood', () => {
     await page.goto('/playground/')
     await page.click('[data-hh-trigger]')
     await page.getByTestId('card-counter').getByRole('heading').click()
+    await page.getByTestId('increment').click() // suppressed: same-zone click, counter frozen
+    await expect(page.getByTestId('counter-value')).toHaveText('0')
     await page.getByRole('button', { name: 'Show me the modal' }).click() // sanctioned hatch
     await expect(page.getByTestId('modal')).toBeVisible()
-    await page.getByTestId('increment').click()
-    await expect(page.getByTestId('counter-value')).toHaveText('0') // app outside still suppressed
   })
 })

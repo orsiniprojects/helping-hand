@@ -6,20 +6,41 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: pnpm }
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: node -e "const p=require('./packages/core/package.json'); if (p.dependencies) { console.error('core must stay zero-dependency'); process.exit(1) }"
       - run: node -e "const p=require('./packages/react/package.json'); const deps=Object.keys(p.dependencies||{}); if (deps.length!==1||deps[0]!=='@helpinghand/core') { console.error('react runtime deps must be exactly [@helpinghand/core], got '+JSON.stringify(deps)); process.exit(1) }"
+      - run: node scripts/check-version-sync.mjs
+      - run: pnpm lint
+      - run: pnpm --filter docs lint
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter @helpinghand/core exec playwright install --with-deps chromium
       - run: pnpm --filter @helpinghand/core e2e
+      - run: pnpm --filter docs exec playwright test
       - run: pnpm --filter @helpinghand/core size
       - run: pnpm --filter @helpinghand/core check:publish
+      - run: pnpm --filter @helpinghand/core check:tarball
       - run: pnpm --filter @helpinghand/react size
       - run: pnpm --filter @helpinghand/react check:publish
       - run: pnpm --filter @helpinghand/react check:client
+      - run: pnpm --filter @helpinghand/react check:tarball
+  floor:
+    name: floor (react 18.3.1 · base-ui 1.3.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - run: node scripts/apply-floor-overrides.mjs
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm --filter @helpinghand/core build
+      - run: pnpm --filter @helpinghand/react build
+      - run: pnpm --filter @helpinghand/react typecheck
+      - run: pnpm --filter @helpinghand/core test
+      - run: pnpm --filter @helpinghand/react test

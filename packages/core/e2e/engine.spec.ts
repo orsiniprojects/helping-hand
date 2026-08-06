@@ -90,8 +90,13 @@ test.describe('desktop', () => {
 
   test('transformed zones get pixel-accurate proxy geometry', async ({ page }) => {
     await page.click('#toggle')
+    // #tilted sits below the 720px fold, so its proxy is correctly culled until scrolled into
+    // view. (The old version measured in the pre-cull window and raced the first IO pass.)
+    await page.locator('#tilted').scrollIntoViewIfNeeded()
+    const proxyLocator = page.locator('[data-hh-highlight][data-zone-id="tilted"]')
+    await expect(proxyLocator).toBeVisible()
     const zone = (await page.locator('#tilted').boundingBox())!
-    const proxy = (await page.locator('[data-hh-highlight][data-zone-id="tilted"]').boundingBox())!
+    const proxy = (await proxyLocator.boundingBox())!
     expect(Math.abs(proxy.x - zone.x)).toBeLessThan(2)
     expect(Math.abs(proxy.y - zone.y)).toBeLessThan(2)
     expect(Math.abs(proxy.width - zone.width)).toBeLessThan(2)

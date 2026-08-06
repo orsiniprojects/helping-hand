@@ -1,5 +1,16 @@
 import { afterEach } from 'vitest'
 
+// Controllable matchMedia: tests flip queries with setMediaQuery('(max-width: 640px)', true).
+// Unknown queries read as non-matching (Base UI may probe e.g. prefers-reduced-motion).
+// Defined OUTSIDE the window guard so the assignment matches the unconditional `declare global`
+// below in the Node-environment SSR suite too (was a latent TS-vs-runtime gap).
+const mqState = new Map<string, boolean>()
+const mqListeners = new Map<string, Set<() => void>>()
+globalThis.setMediaQuery = (query: string, matches: boolean) => {
+  mqState.set(query, matches)
+  for (const fn of mqListeners.get(query) ?? []) fn()
+}
+
 if (typeof window !== 'undefined') {
   class ObserverStub {
     observe() {}
@@ -54,14 +65,6 @@ if (typeof window !== 'undefined') {
     addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false,
   }
 
-  // Controllable matchMedia: tests flip queries with setMediaQuery('(max-width: 640px)', true).
-  // Unknown queries read as non-matching (Base UI may probe e.g. prefers-reduced-motion).
-  const mqState = new Map<string, boolean>()
-  const mqListeners = new Map<string, Set<() => void>>()
-  globalThis.setMediaQuery = (query: string, matches: boolean) => {
-    mqState.set(query, matches)
-    for (const fn of mqListeners.get(query) ?? []) fn()
-  }
   window.matchMedia = (query: string): MediaQueryList => {
     const listeners = mqListeners.get(query) ?? new Set()
     mqListeners.set(query, listeners)

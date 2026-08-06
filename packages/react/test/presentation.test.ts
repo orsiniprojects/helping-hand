@@ -29,4 +29,10 @@ describe('mergePartBags', () => {
     expect(mergePartBags<Bag>({ popup: { id: 'x' } }, undefined)).toEqual({ popup: { id: 'x' } })
     expect(mergePartBags<Bag>(undefined, undefined)).toEqual({})
   })
+
+  it('replaces mismatched shapes wholesale in either direction (non-arrow parts)', () => {
+    type Bag = { snap?: number | { points: number[] } }
+    expect(mergePartBags<Bag>({ snap: 4 }, { snap: { points: [0.5] } }).snap).toEqual({ points: [0.5] })
+    expect(mergePartBags<Bag>({ snap: { points: [0.5] } }, { snap: 4 }).snap).toBe(4)
+  })
 })

@@ -22,8 +22,10 @@ export function HelpingHandProvider(props: HelpingHandProviderProps) {
   } = props
 
   const parent = React.useContext(HelpingHandContext)
+  const warnedNestedRef = React.useRef(false)
   React.useEffect(() => {
-    if (process.env.NODE_ENV !== 'production' && parent) {
+    if (process.env.NODE_ENV !== 'production' && parent && !warnedNestedRef.current) {
+      warnedNestedRef.current = true // once per Provider instance — StrictMode re-runs effects, refs persist
       console.warn('helpinghand: nested <HelpingHand.Provider> detected — one engine per page (spec §5).')
     }
   }, [parent])

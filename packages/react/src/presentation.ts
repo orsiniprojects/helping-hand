@@ -5,7 +5,9 @@ export function resolvePresentation(preferred: Presentation, sheetMatches: boole
 }
 
 /** Per-part shallow merge: `{...defaults.part, ...overrides.part}` when both are objects;
- * otherwise the override replaces wholesale (e.g. arrow: false). */
+ * otherwise the override replaces wholesale (e.g. `arrow: false`). NOTE: parts present on only
+ * one side are returned BY REFERENCE (shallow by design) — treat part bags as immutable config;
+ * mutation is unsupported. */
 export function mergePartBags<T extends Record<string, unknown>>(
   defaults: T | undefined,
   overrides: T | undefined,

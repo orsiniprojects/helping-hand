@@ -4,8 +4,7 @@
     z-index: calc(var(--hh-z, 2147483000) + 1);
   }
 
-  [data-hh-explainer] [data-presentation='popover'],
-  [data-presentation='popover'][data-hh-explainer] {
+  [data-hh-explainer] [data-presentation='popover'] {
     box-sizing: border-box;
     max-width: min(24rem, calc(100vw - 16px));
     background: var(--hh-explainer-bg, #ffffff);
@@ -94,7 +93,7 @@
     color: var(--hh-fab-fg, #ffffff);
     font-size: 20px;
     line-height: 1;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.24);
+    box-shadow: var(--hh-fab-shadow, 0 4px 16px rgb(0 0 0 / 0.24));
     cursor: pointer;
   }
   [data-hh-trigger][data-floating]:focus-visible {
@@ -108,10 +107,4 @@
   [data-hh-trigger][data-floating][data-position='bottom-left'] { left: 16px; bottom: 16px; }
   [data-hh-trigger][data-floating][data-position='top-right'] { right: 16px; top: 16px; }
   [data-hh-trigger][data-floating][data-position='top-left'] { left: 16px; top: 16px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-hh-explainer], [data-presentation='sheet'], [data-hh-trigger][data-floating] {
-      transition: none;
-    }
-  }
 }

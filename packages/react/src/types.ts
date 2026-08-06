@@ -55,6 +55,12 @@ export interface HelpingHandProviderProps {
   presentation?: Presentation
   sheetMedia?: string
   zoneDefaults?: ZoneDefaults
+  /**
+   * Announcement + UI strings (i18n). The four core keys (`announceEnter`, `announceEnterOne`,
+   * `announceExit`, `fallbackZoneLabel`) are MOUNT-TIME — the engine captures them at
+   * construction, so changing them requires remounting the Provider. Only `trigger` and
+   * `close` are reactive.
+   */
   labels?: Partial<HelpingHandReactLabels>
   zIndex?: number
   onActiveChange?: (active: boolean) => void

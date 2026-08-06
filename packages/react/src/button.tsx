@@ -16,20 +16,21 @@ export const HelpingHandButton = React.forwardRef<HTMLButtonElement, HelpingHand
       defaultTagName: 'button',
       ref: forwardedRef,
       props: mergeProps<'button'>(
-        // Cast: @types/react's ButtonHTMLAttributes has no index signature for data-* keys, so
-        // this literal (checked head-on as mergeProps's first argument) trips excess-property
-        // checking even though data-* attributes are always valid at runtime. JSX call sites
-        // (e.g. explainer-host.tsx) don't hit this — TS special-cases data-* only for JSX syntax.
         {
           type: 'button',
           'aria-pressed': active,
           'aria-label': labels.trigger,
-          'data-hh-ui': '',
-          'data-hh-trigger': '',
-          ...(floating ? { 'data-floating': '', 'data-position': position } : null),
           onClick: () => toggle(),
           children: children ?? '?',
-        } as React.ComponentPropsWithRef<'button'>,
+          // Cast only the data-* record: @types/react has no index signature for data-* keys
+          // outside JSX syntax. Spread members skip excess-property checking, so the typed
+          // keys above keep their typo protection (the M2 whole-literal cast lost it).
+          ...({
+            'data-hh-ui': '',
+            'data-hh-trigger': '',
+            ...(floating ? { 'data-floating': '', 'data-position': position } : null),
+          } as Record<`data-${string}`, string>),
+        },
         elementProps,
       ),
     })

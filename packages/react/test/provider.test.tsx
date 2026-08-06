@@ -124,4 +124,34 @@ describe('HelpingHandProvider', () => {
     )
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('nested'))
   })
+
+  it('StrictMode + shortcut: exactly one live listener, cleaned on unmount', () => {
+    const { unmount } = render(
+      <React.StrictMode>
+        <HelpingHandProvider shortcut="shift+slash">
+          <Probe />
+        </HelpingHandProvider>
+      </React.StrictMode>,
+    )
+    fireEvent.keyDown(window, { code: 'Slash', shiftKey: true })
+    expect(document.documentElement.hasAttribute('data-hh-active')).toBe(true)
+    act(() => hh.deactivate())
+    unmount()
+    fireEvent.keyDown(window, { code: 'Slash', shiftKey: true })
+    expect(document.documentElement.hasAttribute('data-hh-active')).toBe(false)
+  })
+
+  it('warns once (not twice) for a nested Provider under StrictMode', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    render(
+      <React.StrictMode>
+        <HelpingHandProvider>
+          <HelpingHandProvider>
+            <span>inner</span>
+          </HelpingHandProvider>
+        </HelpingHandProvider>
+      </React.StrictMode>,
+    )
+    expect(warn.mock.calls.filter(([m]) => String(m).includes('nested'))).toHaveLength(1)
+  })
 })

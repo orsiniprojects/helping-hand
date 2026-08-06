@@ -8,9 +8,12 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "check:versions": "node scripts/check-version-sync.mjs",
-    "lint": "eslint --max-warnings 0 ."
+    "lint": "eslint --max-warnings 0 .",
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/sync-version-consts.mjs && pnpm install --lockfile-only"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "@eslint/js": "^10.0.0",
     "eslint": "^10.8.0",
     "eslint-plugin-react-hooks": "^7.1.1",
